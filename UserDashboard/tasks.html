@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!--[if IE 8 ]><html class="ie" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<!--<![endif]-->
+
+<head>
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8">
+    <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
+    <title>Tasks - Earn Money | Crypto Dashboard</title>
+
+    <meta name="author" content="Crypto Dashboard">
+
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- Theme Style -->
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="css/animation.css">
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+    <!-- Font -->
+    <link rel="stylesheet" href="font/fonts.css">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="icon/style.css">
+
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="images/favicon.png">
+    <link rel="apple-touch-icon-precomposed" href="images/favicon.png">
+
+    <style>
+        .task-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .task-progress {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .task-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            transition: width 0.3s ease;
+        }
+        .task-reward {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .task-completed {
+            opacity: 0.7;
+        }
+        .task-completed .task-card {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .task-completed .task-reward {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- #wrapper -->
+    <div id="wrapper">
+        <!-- #page -->
+        <div id="page" class="">
+            <!-- layout-wrap -->
+            <div class="layout-wrap loader-off">
+                <!-- preload -->
+                <div id="preload" class="preload-container">
+                    <div class="preloading">
+                        <span></span>
+                    </div>
+                </div>
+                <!-- /preload -->
+              <!-- section-menu-left -->
+                <div class="section-menu-left">
+                    <div class="box-logo">
+                        <a href="index.html" id="site-logo-inner">
+                            <img class="" id="logo_header" alt="" src="images/logo/logo.svg"
+                                data-light="images/logo/logo.svg" data-dark="images/logo/logo-dark.svg">
+                        </a>
+                        <div class="button-show-hide">
+                            <i class="icon-back"></i>
+                        </div>
+                    </div>
+                    <div class="section-menu-left-wrap">
+                        <div class="center">
+                            <div class="center-item">
+                                <div class="center-heading f14-regular text-Gray menu-heading mb-12">Navigation</div>
+                            </div>
+                            <div class="center-item">
+                                <ul class="">
+                                    <li class="menu-item">
+                                        <a href="index.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-category"></i>
+                                            </div>
+                                            <div class="text">Dashboard</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item active">
+                                        <a href="tasks.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-task"></i>
+                                            </div>
+                                            <div class="text">Tasks</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item has-children">
+                                        <a href="javascript:void(0);" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-wallet1"></i>
+                                            </div>
+                                            <div class="text">My Wallet</div>
+                                        </a>
+                                        <ul class="sub-menu">
+                                            <li class="sub-menu-item">
+                                                <a href="my-wallet.html" class="">
+                                                    <div class="text">Deposit</div>
+                                                </a>
+                                            </li>
+                                            <li class="sub-menu-item">
+                                                <a href="account.html" class="">
+                                                    <div class="text">Withdrawal</div>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="menu-item">
+                                        <a href="transaction.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M6.1428 8.50146V14.2182" stroke="#A4A4A9"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M10.0317 5.76562V14.2179" stroke="#A4A4A9"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M13.8572 11.522V14.2178" stroke="#A4A4A9"
+                                                        stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M13.9047 1.6665H6.0952C3.37297 1.6665 1.66663 3.59324 1.66663 6.3208V13.6789C1.66663 16.4064 3.36504 18.3332 6.0952 18.3332H13.9047C16.6349 18.3332 18.3333 16.4064 18.3333 13.6789V6.3208C18.3333 3.59324 16.6349 1.6665 13.9047 1.6665Z"
+                                                        stroke="#A4A4A9" stroke-width="1.5" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                            </div>
+                                            <div class="text">Transaction</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item">
+                                        <a href="crypto.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-dash1"></i>
+                                            </div>
+                                            <div class="text">Crypto</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item">
+                                        <a href="exchange.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-arrow-swap"></i>
+                                            </div>
+                                            <div class="text">Exchange</div>
+                                        </a>
+                                    </li>
+                                    <li class="menu-item">
+                                        <a href="settings.html" class="menu-item-button">
+                                            <div class="icon">
+                                                <i class="icon-setting1"></i>
+                                            </div>
+                                            <div class="text">Settings</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="bottom">
+                            <div class="image">
+                                <img src="images/item/bot.png" alt="">
+                            </div>
+                            <div class="content">
+                                <p class="f12-regular text-White">Earn More Money</p>
+                                <p class="f12-bold text-White">Complete Tasks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /section-menu-left -->
+                <!-- section-content-right -->
+                <div class="section-content-right">
+                    <!-- header-dashboard -->
+                    <div class="header-dashboard">
+                        <div class="wrap">
+                            <div class="header-left">
+                                <div class="button-show-hide">
+                                    <i class="icon-menu"></i>
+                                </div>
+                                <h6>Tasks to Earn Money</h6>
+                                <form class="form-search flex-grow">
+                                    <fieldset class="name">
+                                        <input type="text" placeholder="Search tasks …" class="show-search style-1" name="name" tabindex="2" value="" aria-required="true" required="">
+                                    </fieldset>
+                                    <div class="button-submit">
+                                        <button class="" type="submit"><i class="icon-search-normal1"></i></button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="header-grid">
+                                <div class="header-btn">
+                                    <div class="popup-wrap noti type-header">
+                                        <div class="dropdown">
+                                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="header-item">
+                                                    <i class="icon-notification1"></i>
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end has-content" aria-labelledby="dropdownMenuButton2">
+                                                <li>
+                                                    <h6>Notifications</h6>
+                                                </li>
+                                                <li>
+                                                    <div class="notifications-item item-1">
+                                                        <div class="image">
+                                                            <i class="icon-setting-5"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="body-title-2">New Task Available</div>
+                                                            <div class="text-tiny">Complete tasks to earn rewards</div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="notifications-item item-2">
+                                                        <div class="image">
+                                                            <i class="icon-person"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="body-title-2">Referral Bonus</div>
+                                                            <div class="text-tiny">Earn more by inviting friends</div>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="line1"></div>
+                                <div class="popup-wrap user type-header">
+                                    <div class="dropdown">
+                                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="header-user wg-user">
+                                                <span class="image">
+                                                    <img src="images/avatar/user-1.png" alt="">
+                                                </span>
+                                                <span class="content flex flex-column">
+                                                    <span class="label-02 text-Black name">Loading...</span>
+                                                    <span class="f14-regular text-Gray">User</span>
+                                                </span>
+                                            </span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end has-content" aria-labelledby="dropdownMenuButton3">
+                                            <li>
+                                                <a href="account.html" class="user-item">
+                                                    <div class="body-title-2">Account</div>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="transaction.html" class="user-item">
+                                                    <div class="body-title-2">Transaction</div>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="settings.html" class="user-item">
+                                                    <div class="body-title-2">Setting</div>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="sign-in.html" class="user-item">
+                                                    <div class="body-title-2">Log out</div>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /header-dashboard -->
+                    <!-- main-content -->
+                    <div class="main-content">
+                        <!-- main-content-wrap -->
+                        <div class="main-content-inner">
+                            <!-- main-content-wrap -->
+                            <div class="main-content-wrap">
+                                <div class="tf-container">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="flex justify-between items-center mb-24">
+                                                <h6>Available Tasks</h6>
+                                                <div class="dropdown default">
+                                                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                       <span class="icon-more"></span>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li>
+                                                            <a href="javascript:void(0);" onclick="filterTasks('all')">All Tasks</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);" onclick="filterTasks('social')">Social Media</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="javascript:void(0);" onclick="filterTasks('referral')">Referral</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <!-- Task Stats -->
+                                            <div class="wg-box mb-32">
+                                                <div class="box-header">
+                                                    <h6>Your Task Progress</h6>
+                                                </div>
+                                                <div class="box-content">
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <div class="stat-card text-center">
+                                                                <h4 id="total-tasks">0</h4>
+                                                                <p class="f12-regular text-Gray">Total Tasks</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="stat-card text-center">
+                                                                <h4 id="completed-tasks">0</h4>
+                                                                <p class="f12-regular text-Gray">Completed</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="stat-card text-center">
+                                                                <h4 id="total-earnings">$0.00</h4>
+                                                                <p class="f12-regular text-Gray">Total Earnings</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Tasks Grid -->
+                                            <div id="tasks-container" class="row">
+                                                <!-- Tasks will be loaded here -->
+                                                <div class="col-12">
+                                                    <p class="text-center text-Gray">Loading tasks...</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /main-content-wrap -->
+                        </div>
+                        <!-- /main-content-wrap -->
+                    </div>
+                    <!-- /main-content -->
+                </div>
+                <!-- /section-content-right -->
+            </div>
+            <!-- /layout-wrap -->
+        </div>
+        <!-- /#page -->
+    </div>
+    <!-- /#wrapper -->
+
+    <!-- Javascript -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap-select.min.js"></script>
+    <script src="js/apexcharts/apexcharts.js"></script>
+    <script src="js/apexcharts/line-chart-1.js"></script>
+    <script src="js/apexcharts/small-chart-1.js"></script>
+    <script src="js/apexcharts/small-chart-2.js"></script>
+    <script src="js/apexcharts/small-chart-3.js"></script>
+    <script src="js/apexcharts/small-chart-4.js"></script>
+    <script src="js/apexcharts/small-chart-5.js"></script>
+    <script src="js/apexcharts/small-chart-6.js"></script>
+    <script defer src="js/theme-settings.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        let currentUser = null;
+        let allTasks = [];
+
+        // Load user data on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const user = JSON.parse(localStorage.getItem('user'));
+                if (user) {
+                    currentUser = user;
+                    // Update header user name
+                    document.querySelector('.header-user .name').textContent = user.username;
+                    // Load tasks and user stats
+                    await loadTasks();
+                    await loadUserStats();
+                } else {
+                    // Redirect to sign-in if not logged in
+                    window.location.href = 'sign-in.html';
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                window.location.href = 'sign-in.html';
+            }
+        });
+
+        // Load available tasks from API
+        async function loadTasks() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch('/api/tasks/available', {
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    allTasks = await response.json();
+                    displayTasks(allTasks);
+                } else {
+                    console.error('Failed to load tasks');
+                }
+            } catch (error) {
+                console.error('Error loading tasks:', error);
+            }
+        }
+
+        // Load user task statistics
+        async function loadUserStats() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch('/api/tasks/stats', {
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    const stats = await response.json();
+                    document.getElementById('total-tasks').textContent = stats.totalTasks || 0;
+                    document.getElementById('completed-tasks').textContent = stats.completedTasks || 0;
+                    document.getElementById('total-earnings').textContent = `$${stats.totalEarnings || 0}`;
+                }
+            } catch (error) {
+                console.error('Error loading user stats:', error);
+            }
+        }
+
+        // Display tasks in the grid
+        function displayTasks(tasks) {
+            const container = document.getElementById('tasks-container');
+            if (!tasks || tasks.length === 0) {
+                container.innerHTML = '<div class="col-12"><p class="text-center text-Gray">No tasks available at the moment.</p></div>';
+                return;
+            }
+
+            const taskHtml = tasks.map(task => `
+                <div class="col-lg-4 col-md-6 mb-24">
+                    <div class="wg-box task-card ${task.completed ? 'task-completed' : ''}">
+                        <div class="box-content">
+                            <div class="flex items-center justify-between mb-12">
+                                <h6 class="f16-bold">${task.title}</h6>
+                                <span class="task-reward">${task.reward} USDT</span>
+                            </div>
+                            <p class="f14-regular text-Gray mb-16">${task.description}</p>
+                            <div class="task-progress mb-16">
+                                <div class="task-progress-bar" style="width: ${task.progress || 0}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="f12-regular text-Gray">${task.category}</span>
+                                <button class="tf-button f12-bold ${task.completed ? 'bg-Gray' : 'bg-YellowGreen'}" 
+                                        onclick="completeTask('${task._id}')" 
+                                        ${task.completed ? 'disabled' : ''}>
+                                    ${task.completed ? 'Completed' : 'Complete Task'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = taskHtml;
+        }
+
+        // Filter tasks by category
+        function filterTasks(category) {
+            let filteredTasks = allTasks;
+            if (category !== 'all') {
+                filteredTasks = allTasks.filter(task => task.category.toLowerCase() === category);
+            }
+            displayTasks(filteredTasks);
+        }
+
+        // Complete a task
+        async function completeTask(taskId) {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch(`/api/tasks/complete/${taskId}`, {
+                    method: 'POST',
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    alert(`Task completed! You earned ${result.reward} USDT`);
+                    // Reload tasks and stats
+                    await loadTasks();
+                    await loadUserStats();
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.message}`);
+                }
+            } catch (error) {
+                console.error('Error completing task:', error);
+                alert('Error completing task. Please try again.');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

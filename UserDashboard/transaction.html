@@ -1,0 +1,14 @@
+<div class="wrap-image style-1">
+                                <div class="image"><img src="images/item/coin-1.png" alt=""></div>
+                                <div class="f12-bold key-sort">${transaction.chain}</div>
+                            </div>
+                        </td>
+=======
+                        <td>
+                            <div class="wrap-image style-1">
+                                <div class="image">
+                                    <img src="images/item/${transaction.chain.toLowerCase()}.svg" alt="${transaction.chain}" onerror="this.src='images/item/coin-1.png'">
+                                </div>
+                                <div class="f12-bold key-sort">${transaction.chain}</div>
+                            </div>
+                        </td>
